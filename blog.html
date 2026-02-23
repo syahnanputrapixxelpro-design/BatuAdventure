@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Batu Adventure</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Combined Themes */
+            --primary: #4f22a5;
+            /* Using index primary */
+            --primary-light: #6d35d9;
+            --primary-dark: #3b1782;
+            --primary-hover: #1d4ed8;
+            --secondary: #fed726;
+            /* Using index secondary */
+            --secondary-hover: #eab308;
+            --text-main: #1e1e1e;
+            --text-muted: #6b7280;
+            --bg-body: #f8f9fa;
+            /* From index bg-light */
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --radius-md: 12px;
+            /* From index */
+            --radius-lg: 24px;
+            /* From index */
+            --radius-pill: 9999px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-muted);
+            line-height: 1.6;
+            background-color: var(--bg-body);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            /* Aligned with index */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Buttons from index */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 34, 165, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(254, 215, 38, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-white {
+            background-color: var(--white);
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-white:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar from index */
+        .navbar {
+            background: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+            background: none;
+            border: none;
+        }
+
+        /* Blog Header & Search */
+        .blog-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .blog-header h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0;
+            box-shadow: var(--shadow-sm);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 14px 20px;
+            border: 1px solid var(--border);
+            border-right: none;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            border-radius: 6px 0 0 6px;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-btn {
+            background-color: var(--secondary);
+            color: var(--text-main);
+            border: none;
+            padding: 0 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .search-btn:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            padding: 0 0 80px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        /* Standard Blog Card */
+        .blog-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .blog-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+            border-color: #d1d5db;
+        }
+
+        .bc-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .bc-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .bc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .bc-title a:hover {
+            color: var(--primary);
+        }
+
+        .read-more {
+            margin-top: auto;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .read-more i {
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .read-more:hover i {
+            transform: translateX(4px);
+        }
+
+        /* Wide Horizontal Blog Card */
+        .blog-card-wide {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: row;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .blog-card-wide:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+            border-color: #d1d5db;
+        }
+
+        .blog-card-wide .bc-img {
+            width: 45%;
+            height: auto;
+            min-height: 250px;
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+        }
+
+        .blog-card-wide .bc-content {
+            width: 55%;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        /* Footer from index */
+        .footer {
+            background-color: #1a1a1a;
+            color: #d1d5db;
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-logo i {
+            color: var(--secondary);
+        }
+
+        .footer-desc {
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--white);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .contact-info li {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .contact-info i {
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Floating Buttons */
+        .floating-btns {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .f-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .f-btn.up {
+            background-color: var(--primary);
+        }
+
+        .f-btn.up:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .f-btn.wa {
+            background-color: #25d366;
+        }
+
+        .f-btn.wa:hover {
+            background-color: #128c7e;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-card-wide {
+                flex-direction: column;
+            }
+
+            .blog-card-wide .bc-img {
+                width: 100%;
+                border-radius: var(--radius-md) var(--radius-md) 0 0;
+            }
+
+            .blog-card-wide .bc-content {
+                width: 100%;
+                padding: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: auto;
+                background: var(--white);
+                flex-direction: column;
+                padding: 30px 20px;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05);
+                transition: 0.3s;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            .blog-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-container {
+                flex-direction: column;
+                box-shadow: none;
+                gap: 10px;
+            }
+
+            .search-input {
+                border-radius: var(--radius-md);
+                border-right: 1px solid var(--border);
+            }
+
+            .search-btn {
+                border-radius: var(--radius-md);
+                padding: 14px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .floating-btns {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-mountain-sun"></i>
+                BatuAdventure
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#services">Layanan</a></li>
+                <li><a href="index.html#activities">Aktivitas</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+            <a href="index.html#book" class="btn btn-secondary nav-btn">Pesan Sekarang</a>
+            <button class="hamburger"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Blog Header & Search -->
+        <section class="blog-header">
+            <h1>Blog Batu Adventure</h1>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Cari artikel...">
+                <button class="search-btn">Cari</button>
+            </div>
+        </section>
+
+        <!-- Blog Grid -->
+        <section class="blog-grid">
+
+            <!-- Card 1 -->
+            <article class="blog-card">
+                <img src="assets/blog1.webp" alt="Corporate Gathering" class="bc-img">
+                <div class="bc-content">
+                    <h3 class="bc-title"><a href="#">Corporate Gathering Batu Malang 2 Hari 1 Malam: Sensasi Tim
+                            Solid</a></h3>
+                    <a href="#" class="read-more">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="blog-card">
+                <img src="assets/8.webp" alt="Memilih Jasa Outbound" class="bc-img">
+                <div class="bc-content">
+                    <h3 class="bc-title"><a href="#">Panduan Lengkap Memilih Jasa Outbound Perusahaan di Batu Malang
+                            Terbaik & Profesional</a></h3>
+                    <a href="#" class="read-more">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="blog-card">
+                <img src="assets/areaforest.webp" alt="Paket LDKS Sekolah" class="bc-img">
+                <div class="bc-content">
+                    <h3 class="bc-title"><a href="#">Paket Outbound LDKS Sekolah di Batu Malang: Membangun Karakter
+                            Siswa Unggul</a></h3>
+                    <a href="#" class="read-more">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="blog-card">
+                <img src="assets/TimBattle.webp" alt="Rekomendasi Tempat Outbound" class="bc-img">
+                <div class="bc-content">
+                    <h3 class="bc-title"><a href="#">10+ Rekomendasi Tempat Outbound di Batu Malang Terbaik untuk
+                            Gathering</a></h3>
+                    <a href="#" class="read-more">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <!-- Card 5 (Wide) -->
+            <article class="blog-card-wide">
+                <img src="assets/areaspeedball.webp" alt="Biaya Outbound Coban Rondo" class="bc-img">
+                <div class="bc-content">
+                    <h3 class="bc-title"><a href="#">Panduan Lengkap Rincian Biaya Outbound di Coban Rondo Batu 2026</a>
+                    </h3>
+                    <a href="#" class="read-more">Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">
+                        <i class="fa-solid fa-mountain-sun"></i>
+                        BatuAdventure
+                    </a>
+                    <p class="footer-desc">Mitra utama Anda untuk gathering profesional dan aktivitas luar ruangan di
+                        Kota Batu, Malang.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Tautan Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Layanan Kami</a></li>
+                        <li><a href="#">Paket Harga</a></li>
+                        <li><a href="#">Galeri</a></li>
+                        <li><a href="#">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Arung Jeram Batu</a></li>
+                        <li><a href="#">Perang Paintball</a></li>
+                        <li><a href="#">Tur Jeep Offroad</a></li>
+                        <li><a href="#">Pelatihan Outbound</a></li>
+                        <li><a href="#">Gathering Keluarga</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Hubungi Kami</h3>
+                    <ul class="contact-info footer-links">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Jl. Raya Ngantang, No. 12 Batu, Jawa Timur, Indonesia</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+62 812-3456-7890</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>hello@batuadventure.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Batu Adventure. Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-btns">
+        <button class="f-btn up" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Kembali ke atas">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+        <a href="https://wa.me/6282211221909" target="_blank" class="f-btn wa" title="Hubungi kami via WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        // Toggle mobile menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Search Functionality
+        const searchInput = document.querySelector('.search-input');
+        const searchBtn = document.querySelector('.search-btn');
+        const blogCards = document.querySelectorAll('.blog-card, .blog-card-wide');
+
+        function filterBlogs() {
+            const query = searchInput.value.toLowerCase().trim();
+
+            blogCards.forEach(card => {
+                const title = card.querySelector('.bc-title').textContent.toLowerCase();
+                if (title.includes(query)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        searchBtn.addEventListener('click', filterBlogs);
+        searchInput.addEventListener('input', filterBlogs);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                filterBlogs();
+            }
+        });
+    </script>
+</body>
+
+</html>
