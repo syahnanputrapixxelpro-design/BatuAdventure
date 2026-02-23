@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Menghindari perayapan pada file internal tidak krusial jika ada
+Disallow: /build.ps1
+Disallow: /template.html
+
+Sitemap: https://batuadventure.netlify.app/sitemap.xml

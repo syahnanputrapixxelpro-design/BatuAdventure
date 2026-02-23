@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://batuadventure.netlify.app/</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://batuadventure.netlify.app/blog.html</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://batuadventure.netlify.app/vendor-outbound-batu-malang-terpercaya.html</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://batuadventure.netlify.app/assets/Hero.webp</image:loc>
+      <image:title>Vendor Outbound Batu Malang</image:title>
+      <image:caption>Keseruan aktivitas arung jeram oleh vendor outbound Batu Malang terpercaya.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://batuadventure.netlify.app/harga-paket-outbound-batu-malang-2026.html</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://batuadventure.netlify.app/assets/bgcta.webp</image:loc>
+      <image:title>Harga Paket Outbound Batu Malang 2026</image:title>
+      <image:caption>Kegiatan Tim Outbound di Batu Malang</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://batuadventure.netlify.app/outbound-motivasi-karyawan-di-batu.html</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://batuadventure.netlify.app/assets/areaforest.webp</image:loc>
+      <image:title>Outbound Motivasi Karyawan di Batu</image:title>
+      <image:caption>Keseruan program outbound motivasi karyawan di kawasan perbukitan pinus Batu Malang.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://batuadventure.netlify.app/paket-paintball-simulasi-tempur-batu.html</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://batuadventure.netlify.app/assets/8.webp</image:loc>
+      <image:title>Paket Paintball Simulasi Tempur Batu</image:title>
+      <image:caption>Adrenalin memuncak dalam peperangan simulasi paintball hutan pinus Batu Malang yang memecah ketegangan karyawan.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://batuadventure.netlify.app/fun-offroad-batu-rute-coban-talun.html</loc>
+    <lastmod>2026-02-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://batuadventure.netlify.app/assets/blog1.webp</image:loc>
+      <image:title>Jeep Fun Offroad Batu Rute Coban Talun</image:title>
+      <image:caption>Adrenalin menanjak seru memecah keheningan relung kawasan pedalaman wisata wisata sejuk udara segar pegunungan Kota Batu Malang.</image:caption>
+    </image:image>
+  </url>
+</urlset>
